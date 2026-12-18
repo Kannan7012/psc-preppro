@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b4a62">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PSC PrepPro">
+<title>PSC PrepPro</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+html,body{margin:0;height:100%;background:#f7fbfc;font-family:system-ui,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f7fbfc}
+#msg{display:none;position:fixed;inset:0;z-index:5;align-items:center;justify-content:center;text-align:center;padding:24px;color:#12384d;background:#f7fbfc;font-size:17px;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="msg"></div>
+<iframe id="f" title="PSC PrepPro" allow="vibrate; autoplay"></iframe>
+<script>
+/* ===== ഇവിടെ മാത്രം മാറ്റുക: നിങ്ങളുടെ Apps Script Web App (/exec) ലിങ്ക് ===== */
+const APP_URL = 'https://script.google.com/macros/s/AKfycbxy7N1PAKpmdKe9l426k6kh_ob4bwf3dHK60TyuRih0Fv3CUfBOOLuBXdPMkgNUP6FM/exec';
+/* ====================================================================== */
+
+const f = document.getElementById('f');
+const msg = document.getElementById('msg');
+
+function show(t) { msg.textContent = t; msg.style.display = 'flex'; }
+function hide() { msg.style.display = 'none'; }
+
+function load() {
+  if (!/^https:\/\/script\.google\.com\//.test(APP_URL)) {
+    show('index.html ഫയലിലെ APP_URL-ൽ നിങ്ങളുടെ Apps Script /exec ലിങ്ക് ചേർക്കണം.');
+    return;
+  }
+  if (!navigator.onLine) {
+    show('ഇന്റർനെറ്റ് ഇല്ല. കണക്ഷൻ ഓണാക്കിയ ശേഷം ആപ്പ് വീണ്ടും തുറക്കുക.');
+    return;
+  }
+  hide();
+  if (f.src !== APP_URL) f.src = APP_URL;
+}
+
+window.addEventListener('online', load);
+window.addEventListener('offline', function () {
+  show('ഇന്റർനെറ്റ് ഇല്ല. കണക്ഷൻ ഓണാക്കിയ ശേഷം ആപ്പ് വീണ്ടും തുറക്കുക.');
+});
+load();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
